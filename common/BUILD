@@ -15,29 +15,3 @@ cc_proto_library(
     deps = [":signals_proto"],
     visibility = ["//visibility:public"],
 )
-
-proto_library(
-    name = "packageinventory_proto",
-    srcs = ["packageinventory.proto"],
-    visibility = ["//visibility:public"],
-    deps = ["@protobuf//:duration_proto"],
-)
-
-cc_proto_library(
-    name = "packageinventory_cc_proto",
-    deps = [":packageinventory_proto"],
-    visibility = ["//visibility:public"],
-)
-
-proto_library(
-    name = "aiaccountinventory_proto",
-    srcs = ["aiaccountinventory.proto"],
-    visibility = ["//visibility:public"],
-    deps = ["@protobuf//:duration_proto"],
-)
-
-cc_proto_library(
-    name = "aiaccountinventory_cc_proto",
-    deps = [":aiaccountinventory_proto"],
-    visibility = ["//visibility:public"],
-)
