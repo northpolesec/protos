@@ -18,22 +18,3 @@ cc_proto_library(
     deps = [":v1_proto"],
     visibility = ["//visibility:public"],
 )
-
-proto_library(
-    name = "sleighconfig_proto",
-    srcs = ["sleighconfig.proto"],
-    visibility = ["//visibility:public"],
-    deps = [
-        ":v1_proto",
-        "//commands:v1_proto",
-        "//common:aiaccountinventory_proto",
-        "//common:packageinventory_proto",
-        "//common:signals_proto",
-    ],
-)
-
-cc_proto_library(
-    name = "sleighconfig_cc_proto",
-    deps = [":sleighconfig_proto"],
-    visibility = ["//visibility:public"],
-)
