@@ -5,6 +5,7 @@ proto_library(
     name = "v1_proto",
     srcs = ["v1.proto"],
     deps = [
+        "@protobuf//:struct_proto",
         "@protobuf//:timestamp_proto",
     ],
     visibility = ["//visibility:public"],

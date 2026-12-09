@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package santa.cel.v2;
 
+import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "buf.build/gen/go/northpolesec/protos/protocolbuffers/go/celv2";
@@ -135,6 +136,14 @@ message ExecutionContext {
   // All fields are empty if the responsible process is unknown.
   // Using this field will prevent the result from being cached.
   Process responsible_process = 9;
+
+  // Every value of each environment variable passed to the new process, in
+  // order. A process can pass the same name more than once, and programs
+  // disagree on which copy they use, so use this field when a rule must hold
+  // for every copy. A name given without "=" maps to an empty list.
+  // Each list holds only strings.
+  // Using this field will prevent the result from being cached.
+  map<string, google.protobuf.ListValue> env_values = 10;
 }
 
 // The fields in this message are provided to the CEL program and are static,
