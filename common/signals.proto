@@ -122,4 +122,7 @@ message SignalProcessNode {
   int32 parent_pidversion = 14;
   uint64 start_boottime = 15;
   uint64 parent_start_boottime = 16;
+  // The agent session the process ran under, from the nearest Claude Code or
+  // Codex ancestor. Empty when there is none.
+  string ai_session_id = 17;
 }
