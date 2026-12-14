@@ -169,11 +169,11 @@ message Annotations {
     optional string name = 1;
 
     // Values read for this annotator, keyed by decorator key, for example
-    // "session_id" -> a UUID. Empty when the annotator has no decorators.
+    // "session_id" -> a UUID.
     map<string, string> decorators = 2;
   }
 
-  // Annotations added by process annotators that Workshop sends in the sync
+  // Annotations added by process annotators that the sync server sends in the
   // preflight, sorted by name. A process has at most one entry per name.
   repeated ProcessAnnotation process_annotations = 3;
 }
