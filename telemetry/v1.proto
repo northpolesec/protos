@@ -163,6 +163,19 @@ message Annotations {
 
   // Names of the annotations added by CEL rules via add_annotation(), sorted.
   repeated string cel = 2;
+
+  message ProcessAnnotation {
+    // Name of the process annotator, for example "ai_session".
+    optional string name = 1;
+
+    // Values read for this annotator, keyed by decorator key, for example
+    // "session_id" -> a UUID. Empty when the annotator has no decorators.
+    map<string, string> decorators = 2;
+  }
+
+  // Annotations added by process annotators that Workshop sends in the sync
+  // preflight, sorted by name. A process has at most one entry per name.
+  repeated ProcessAnnotation process_annotations = 3;
 }
 
 // Process information
