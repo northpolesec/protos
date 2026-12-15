@@ -1437,6 +1437,105 @@ message DNSActivity {
   repeated Process processes = 1;
 }
 
+// One USB or Thunderbolt device attached, detached, or already present when
+// Santa started. Fields the device does not report are unset. A detach
+// carries the identity recorded when the device attached.
+// Note: The SantaMessage field 'event_time' is when the device attached or
+// detached, or, for ACTION_PRESENT_AT_START, when Santa found it.
+// 'processed_time' is when Santa reported it. Santa reports a USB device
+// only after it settles, so the two can differ by a few seconds.
+message Device {
+  enum Action {
+    ACTION_UNKNOWN = 0;
+    ACTION_ATTACHED = 1;
+    ACTION_DETACHED = 2;
+    ACTION_PRESENT_AT_START = 3;
+  }
+
+  enum Bus {
+    BUS_UNKNOWN = 0;
+    BUS_USB = 1;
+    BUS_THUNDERBOLT = 2;
+  }
+
+  message Interface {
+    // USB bInterfaceClass.
+    optional uint32 interface_class = 1;
+
+    // USB bInterfaceSubClass.
+    optional uint32 interface_subclass = 2;
+
+    // USB bInterfaceProtocol.
+    optional uint32 interface_protocol = 3;
+
+    // The interface's iInterface string descriptor, if it has one.
+    optional string name = 4;
+  }
+
+  optional Action action = 1;
+
+  optional Bus bus = 2;
+
+  // USB idVendor, or Thunderbolt Device Vendor ID. The IDs differ per bus:
+  // Dell is 0x413C on USB and 0x00D4 on Thunderbolt.
+  optional uint32 vendor_id = 3;
+
+  // USB idProduct, or Thunderbolt Device Model ID.
+  optional uint32 product_id = 4;
+
+  // USB serial number, or Thunderbolt UID as "0x" and 16 uppercase hex
+  // digits, the form System Information shows.
+  optional string serial = 5;
+
+  // Vendor name, as the device reports it.
+  optional string vendor_name = 6;
+
+  // Product name, as the device reports it.
+  optional string product_name = 7;
+
+  // USB bcdDevice: the device release number, in binary-coded decimal.
+  optional uint32 firmware_version = 8;
+
+  // USB bDeviceClass. 0 means each interface states its own class.
+  optional uint32 device_class = 9;
+
+  // USB bDeviceSubClass.
+  optional uint32 device_subclass = 10;
+
+  // USB bDeviceProtocol.
+  optional uint32 device_protocol = 11;
+
+  // The USB interfaces of the device's active configuration.
+  repeated Interface interfaces = 12;
+
+  // USB only. False if the device had no configuration set when Santa
+  // reported it; interfaces is then empty.
+  optional bool configured = 13;
+
+  // The raw USBSpeed IOKit property: 1 = full, 2 = low, 3 = high,
+  // 4 = 5 Gb/s, 5 = 10 Gb/s, 6 = 20 Gb/s, 7 = other.
+  optional uint32 speed = 14;
+
+  // The raw USBPortType IOKit property: 0 = standard, 1 = captive,
+  // 2 = internal (built in), 3 = accessory, 4 = ExpressCard, 5 = USB-C,
+  // 6 = unknown.
+  optional uint32 port_type = 15;
+
+  // IOKit locationID, which encodes the bus and the port path.
+  optional uint32 location_id = 16;
+
+  // The device's IORegistry entry ID. An attach and its detach share it; a
+  // re-enumeration gets a new one.
+  // Valid until the Mac restarts; join on it together with boot_session_uuid.
+  optional uint64 registry_id = 17;
+
+  // The IORegistry entry ID of the nearest USB hub or Thunderbolt switch
+  // above this device. Unset when there is none, which includes a device on
+  // the Mac's own ports or on a dock's USB controller that sits behind a
+  // PCIe tunnel.
+  optional uint64 parent_registry_id = 18;
+}
+
 // Information about a process suspend/resume event
 message ProcSuspendResume {
   // The process initiating the suspend/resume
@@ -1503,6 +1602,7 @@ message SantaMessage {
     NetworkActivity network_activity = 34;
     ProcSuspendResume proc_suspend_resume = 35;
     DNSActivity dns_activity = 36;
+    Device device = 37;
   }
 }
 
