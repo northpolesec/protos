@@ -122,9 +122,8 @@ message SignalProcessNode {
   int32 parent_pidversion = 14;
   uint64 start_boottime = 15;
   uint64 parent_start_boottime = 16;
-  // Superseded by annotations: the session is an annotation name that Santa
-  // adds. Never set.
-  string ai_session_id = 17 [deprecated = true];
+  reserved 17;
+  reserved "ai_session_id";
   // Names of the annotations that Santa added to the process, sorted, as in
   // santa.telemetry.v1.Annotations.cel.
   repeated string annotations = 18;
